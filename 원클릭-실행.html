@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 TRAI 원클릭 실행</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            margin: 2rem;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+        
+        .method {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 4px solid #007bff;
+        }
+        
+        .method h3 {
+            color: #007bff;
+            margin-top: 0;
+        }
+        
+        .code {
+            background: #2d3748;
+            color: #a0aec0;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            text-align: left;
+        }
+        
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .warning {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        
+        .status {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 TRAI 여행 플래너</h1>
+        <p class="subtitle">원클릭으로 AI 여행 플래너를 실행하세요!</p>
+        
+        <div class="method">
+            <h3>📍 현재 상태 확인</h3>
+            <div id="statusCheck">
+                <button class="btn" onclick="checkStatus()">상태 확인</button>
+                <div id="statusResult"></div>
+            </div>
+        </div>
+        
+        <div class="method">
+            <h3>🎯 방법 1: Cursor 터미널 사용 (추천!)</h3>
+            <p>1. Cursor에서 <strong>Ctrl + `</strong> (터미널 열기)</p>
+            <p>2. 다음 명령어 실행:</p>
+            <div class="code">node simple-server.js</div>
+            <p>3. 브라우저에서 접속:</p>
+            <a href="http://localhost:8000" class="btn" target="_blank">🌐 TRAI 실행</a>
+        </div>
+        
+        <div class="method">
+            <h3>🎮 방법 2: 직접 테스트 (제한적)</h3>
+            <p>서버 없이 바로 테스트 (일부 기능 제한)</p>
+            <a href="index.html" class="btn">📱 직접 열기</a>
+        </div>
+        
+        <div class="method">
+            <h3>🧪 테스트 목표</h3>
+            <div class="status success">
+                <strong>✅ 성공 시나리오:</strong><br>
+                1. 여행지 입력 (예: "도쿄")<br>
+                2. 🔍 즉시 GPT 분석 결과 표시<br>
+                3. 📅 완전한 여행 일정 생성
+            </div>
+        </div>
+        
+        <div class="method">
+            <h3>📞 문제 해결</h3>
+            <div class="status warning">
+                <strong>⚠️ 문제 발생 시:</strong><br>
+                • "연결 불가" → http://localhost:8000 사용<br>
+                • "API 오류" → Cursor API 키 확인<br>
+                • "서버 없음" → Cursor 터미널에서 실행
+            </div>
+        </div>
+        
+        <p style="margin-top: 2rem; color: #666;">
+            🎉 Cursor API 키로 완벽한 AI 여행 플래너 체험하세요!
+        </p>
+    </div>
+    
+    <script>
+        function checkStatus() {
+            const result = document.getElementById('statusResult');
+            result.innerHTML = '<p>🔍 상태 확인 중...</p>';
+            
+            // localhost:8000 확인
+            fetch('http://localhost:8000')
+                .then(response => {
+                    if (response.ok) {
+                        result.innerHTML = `
+                            <div class="status success">
+                                <strong>✅ 서버 실행 중!</strong><br>
+                                <a href="http://localhost:8000" class="btn">🚀 TRAI 실행</a>
+                            </div>
+                        `;
+                    } else {
+                        throw new Error('Server not running');
+                    }
+                })
+                .catch(error => {
+                    result.innerHTML = `
+                        <div class="status warning">
+                            <strong>⚠️ 서버가 실행되지 않았습니다</strong><br>
+                            Cursor 터미널에서 다음 명령어를 실행하세요:<br>
+                            <div class="code">node simple-server.js</div>
+                        </div>
+                    `;
+                });
+        }
+        
+        // 페이지 로드 시 자동 상태 확인
+        window.onload = function() {
+            setTimeout(checkStatus, 1000);
+        };
+    </script>
+</body>
+</html>
